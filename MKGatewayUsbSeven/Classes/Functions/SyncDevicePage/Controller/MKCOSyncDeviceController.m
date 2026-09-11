@@ -18,10 +18,9 @@
 #import "MKHudManager.h"
 #import "MKCustomUIAdopter.h"
 
-#import "MKIoTCloudExitAccountAlert.h"
+#import <MKIotDMApp/MKIDMLoginManager.h>
 
-#import "MKCOUserLoginManager.h"
-#import "MKCONetworkService.h"
+#import "MKCOCreatScannerProDeviceModel.h"
 
 #import "MKCOSyncDeviceCell.h"
 
@@ -49,9 +48,10 @@ MKCOSyncDeviceCellDelegate>
 
 #pragma mark - super method
 - (void)rightButtonMethod {
-    MKIoTCloudExitAccountAlert *alert = [[MKIoTCloudExitAccountAlert alloc] init];
-    [alert showWithAccount:[MKCOUserLoginManager shared].username completeBlock:^{
-        [[MKCOUserLoginManager shared] syncLoginDataWithHome:[MKCOUserLoginManager shared].isHome username:[MKCOUserLoginManager shared].username password:@""];
+    @weakify(self);
+    [[MKIDMLoginManager sharedManager] showExitAlertFromViewController:self
+                                                            completion:^{
+        @strongify(self);
         [self.navigationController popViewControllerAnimated:YES];
     }];
 }
@@ -84,25 +84,43 @@ MKCOSyncDeviceCellDelegate>
 - (void)syncButtonPressed {
     NSMutableArray *uploadList = [NSMutableArray array];
     for (MKCOSyncDeviceCellModel *cellModel in self.dataList) {
-        if (cellModel.selected) {
-            MKCOCreatScannerProDeviceModel *uploadModel = [[MKCOCreatScannerProDeviceModel alloc] init];
-            uploadModel.macAddress = cellModel.macAddress;
-            uploadModel.macName = cellModel.deviceName;
-            uploadModel.lastWillTopic = cellModel.lwtTopic;
-            uploadModel.publishTopic = cellModel.publishedTopic;
-            uploadModel.subscribeTopic = cellModel.subscribedTopic;
-            [uploadList addObject:uploadModel];
+        if (!cellModel.selected) {
+            continue;
         }
+        MKCOCreatScannerProDeviceModel *uploadModel = [[MKCOCreatScannerProDeviceModel alloc] init];
+        uploadModel.macAddress = cellModel.macAddress;
+        uploadModel.macName = cellModel.deviceName;
+        uploadModel.lastWillTopic = cellModel.lwtTopic;
+        uploadModel.publishTopic = cellModel.publishedTopic;
+        uploadModel.subscribeTopic = cellModel.subscribedTopic;
+        [uploadList addObject:uploadModel];
     }
+
     if (uploadList.count == 0) {
         [self.view showCentralToast:@"Add devices first"];
         return;
     }
+
+    // 逐个校验参数
+    NSMutableArray *paramsList = [NSMutableArray array];
+    for (MKCOCreatScannerProDeviceModel *model in uploadList) {
+        NSDictionary *params = [model params];
+        if (ValidStr(params[@"error"])) {
+            [self.view showCentralToast:params[@"error"]];
+            return;
+        }
+        [paramsList addObject:params];
+    }
+
     [[MKHudManager share] showHUDWithTitle:@"Loading..." inView:self.view isPenetration:NO];
-    [[MKCONetworkService share] addScannerProDevicesToCloud:uploadList isHome:[MKCOUserLoginManager shared].isHome token:self.token sucBlock:^(id returnData) {
+    // 自动拼接 baseURL、自动携带 token，环境由 MKIDMEnvironmentManager 统一管理
+    [[MKIDMLoginManager sharedManager] postWithPath:@"/mqtt/mqttGateway/batchAdd"
+                                             params:paramsList
+                                           sucBlock:^(id returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Sync success"];
-    } failBlock:^(NSError *error) {
+    }
+                                          failBlock:^(NSError *error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];
@@ -110,6 +128,9 @@ MKCOSyncDeviceCellDelegate>
 
 #pragma mark - loadSections
 - (void)loadDataSections {
+    // 防止重复添加
+    [self.dataList removeAllObjects];
+
     for (NSInteger i = 0; i < self.deviceList.count; i ++) {
         MKCODeviceModel *device = self.deviceList[i];
         MKCOSyncDeviceCellModel *cellModel = [[MKCOSyncDeviceCellModel alloc] init];

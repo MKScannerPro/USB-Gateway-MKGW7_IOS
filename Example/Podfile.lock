@@ -6,6 +6,7 @@ PODS:
   - FMDB/Core (2.7.12)
   - FMDB/standard (2.7.12):
     - FMDB/Core
+  - HHTransition (3.1.2)
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
@@ -460,7 +461,6 @@ PODS:
     - MKGatewayUsbSeven/DeviceModel (= 0.1.0)
     - MKGatewayUsbSeven/Expand (= 0.1.0)
     - MKGatewayUsbSeven/Functions (= 0.1.0)
-    - MKGatewayUsbSeven/LoginManager (= 0.1.0)
     - MKGatewayUsbSeven/SDK (= 0.1.0)
     - MKGatewayUsbSeven/Target (= 0.1.0)
     - MLInputDodger
@@ -489,13 +489,8 @@ PODS:
     - MKGatewayUsbSeven/CTMediator
     - MKGatewayUsbSeven/DeviceModel
     - MKGatewayUsbSeven/Expand
-    - MKGatewayUsbSeven/LoginManager
     - MKGatewayUsbSeven/SDK
-    - MLInputDodger
-  - MKGatewayUsbSeven/LoginManager (0.1.0):
-    - MKBaseModuleLibrary
-    - MKCustomUIModule
-    - MKIotCloudManager
+    - MKIotDMApp/LoginManager
     - MLInputDodger
   - MKGatewayUsbSeven/SDK (0.1.0):
     - MKBaseModuleLibrary
@@ -518,28 +513,11 @@ PODS:
     - MKCustomUIModule
     - MKGatewayUsbSeven/Functions
     - MLInputDodger
-  - MKIotCloudManager (0.0.13):
-    - MKIotCloudManager/SDK (= 0.0.13)
-    - MKIotCloudManager/View (= 0.0.13)
-  - MKIotCloudManager/SDK (0.0.13):
-    - MKIotCloudManager/SDK/Config (= 0.0.13)
-    - MKIotCloudManager/SDK/MKNetwork (= 0.0.13)
-    - MKIotCloudManager/SDK/NetworkService (= 0.0.13)
-  - MKIotCloudManager/SDK/Config (0.0.13)
-  - MKIotCloudManager/SDK/MKNetwork (0.0.13):
-    - MKBaseModuleLibrary
-    - MKIotCloudManager/SDK/Config
-  - MKIotCloudManager/SDK/NetworkService (0.0.13):
-    - MKBaseModuleLibrary
-    - MKIotCloudManager/SDK/Config
-    - MKIotCloudManager/SDK/MKNetwork
-  - MKIotCloudManager/View (0.0.13):
-    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.13)
-    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.13)
-  - MKIotCloudManager/View/AccountLoginAlertView (0.0.13):
-    - MKBaseModuleLibrary
-    - MKCustomUIModule
-  - MKIotCloudManager/View/ExitAccountAlertView (0.0.13):
+  - MKIotDMApp/LoginManager (0.1.4):
+    - HHTransition
+    - MKIotDMApp/Network
+    - MLInputDodger
+  - MKIotDMApp/Network (0.1.4):
     - MKBaseModuleLibrary
     - MKCustomUIModule
   - MLInputDodger (1.5.2)
@@ -550,10 +528,13 @@ DEPENDENCIES:
   - MKGatewayUsbSeven (from `../`)
 
 SPEC REPOS:
+  https://github.com/lovexiaoxia/MOKO-Specs.git:
+    - MKIotDMApp
   trunk:
     - CircleProgressBar
     - CTMediator
     - FMDB
+    - HHTransition
     - libxlsxwriter
     - Masonry
     - MJRefresh
@@ -561,7 +542,6 @@ SPEC REPOS:
     - MKBaseModuleLibrary
     - MKBaseMQTTModule
     - MKCustomUIModule
-    - MKIotCloudManager
     - MLInputDodger
     - SSZipArchive
     - Toast
@@ -574,6 +554,7 @@ SPEC CHECKSUMS:
   CircleProgressBar: 3920079be5224b62b3d9ed6eeb23ac01c835b681
   CTMediator: 3f3578b525b3a46a7a2f92a99922ec40363f4269
   FMDB: 728731dd336af3936ce00f91d9d8495f5718a0e6
+  HHTransition: 67c1bc632c4838e4eb28f07b9be1b927362ae07d
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
@@ -581,12 +562,12 @@ SPEC CHECKSUMS:
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBaseMQTTModule: 6a934ccf507e0eb807ef8f8a74dacd5d60216834
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKGatewayUsbSeven: b2d8d7b5dc5286f35fb87076964477f68f70fab6
-  MKIotCloudManager: 42c48390291e8293df22a8b16f6781fb634ac2ac
+  MKGatewayUsbSeven: 55c2785d4b6bd295177915d8aa2322b4ce64b8d0
+  MKIotDMApp: d7783c81b7c3ebdeb8fef3db2ec9d9f1631cf029
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
 
-PODFILE CHECKSUM: 67befb56d5996a4c7cf0e83f325e37a6d62aa55c
+PODFILE CHECKSUM: 8ea7350bbdd06c841fcd759235c91e3f53111707
 
 COCOAPODS: 1.16.2

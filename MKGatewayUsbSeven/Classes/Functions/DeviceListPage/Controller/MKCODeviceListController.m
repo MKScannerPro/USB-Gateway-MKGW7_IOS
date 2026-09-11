@@ -19,8 +19,7 @@
 #import "MKCustomUIAdopter.h"
 #import "MKAlertView.h"
 
-#import "MKIoTCloudAccountLoginAlertView.h"
-#import "MKIoTLoginService.h"
+#import <MKIotDMApp/MKIDMLoginManager.h>
 
 #import "MKNetworkManager.h"
 
@@ -34,8 +33,6 @@
 #import "MKCODeviceDatabaseManager.h"
 
 #import "CTMediator+MKCOAdd.h"
-
-#import "MKCOUserLoginManager.h"
 
 #import "MKCODeviceListModel.h"
 
@@ -453,18 +450,24 @@ MKCODeviceModelDelegate>
         [self.view showCentralToast:@"Add devices first"];
         return;
     }
-    if (ValidStr([MKCOUserLoginManager shared].password)) {
-        //已经登陆过
-        [self login:[MKCOUserLoginManager shared].isHome username:[MKCOUserLoginManager shared].username password:[MKCOUserLoginManager shared].password];
+
+    @weakify(self);
+    if ([MKIDMLoginManager sharedManager].isLoggedIn) {
+        // 已登录，直接进入同步页
+        MKCOSyncDeviceController *vc = [[MKCOSyncDeviceController alloc] init];
+        vc.deviceList = self.dataList;
+        [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    MKIoTCloudAccountLoginAlertViewModel *viewModel = [[MKIoTCloudAccountLoginAlertViewModel alloc] init];
-    viewModel.account = [MKCOUserLoginManager shared].username;
-    viewModel.isHome = [MKCOUserLoginManager shared].isHome;
-    viewModel.password = [MKCOUserLoginManager shared].password;
-    MKIoTCloudAccountLoginAlertView *alertView = [[MKIoTCloudAccountLoginAlertView alloc] init];
-    [alertView showViewWithModel:viewModel completeBlock:^(NSString * _Nonnull account, NSString * _Nonnull password, BOOL isHome) {
-        [self login:isHome username:account password:password];
+
+    // 未登录，弹登录框，登录成功后再进入同步页
+    [[MKIDMLoginManager sharedManager] showLoginFromViewController:self
+                                                  navigateToTabBar:NO
+                                                        completion:^{
+        @strongify(self);
+        MKCOSyncDeviceController *vc = [[MKCOSyncDeviceController alloc] init];
+        vc.deviceList = self.dataList;
+        [self.navigationController pushViewController:vc animated:YES];
     }];
 }
 
@@ -616,21 +619,6 @@ MKCODeviceModelDelegate>
                                              selector:@selector(deviceConnectTimeout)
                                                  name:@"MKCOMQTTServerConnectFailedNotification"
                                                object:nil];
-}
-
-- (void)login:(BOOL)isHome username:(NSString *)username password:(NSString *)password {
-    [[MKHudManager share] showHUDWithTitle:@"Login..." inView:self.view isPenetration:NO];
-    [[MKIoTLoginService share] loginWithUsername:username password:password isHome:isHome sucBlock:^(id returnData) {
-        [[MKHudManager share] hide];
-        [[MKCOUserLoginManager shared] syncLoginDataWithHome:isHome username:username password:password];
-        MKCOSyncDeviceController *vc = [[MKCOSyncDeviceController alloc] init];
-        vc.deviceList = self.dataList;
-        vc.token = SafeStr(returnData[@"data"][@"access_token"]);
-        [self.navigationController pushViewController:vc animated:YES];
-    } failBlock:^(NSError *error) {
-        [[MKHudManager share] hide];
-        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-    }];
 }
 
 #pragma mark - 定时刷新

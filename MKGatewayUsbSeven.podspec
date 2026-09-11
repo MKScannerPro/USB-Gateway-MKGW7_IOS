@@ -65,12 +65,6 @@ TODO: Add long description of the pod here.
     
   end
   
-  # ========== 登录管理 ==========
-  s.subspec 'LoginManager' do |ss|
-    ss.source_files = 'MKGatewayUsbSeven/Classes/LoginManager/**/*.{h,m}'
-    ss.dependency 'MKIotCloudManager'
-  end
-  
   # ========== 完整功能层（包含所有页面）==========
   s.subspec 'Functions' do |ss|
     ss.source_files = 'MKGatewayUsbSeven/Classes/Functions/**/*.{h,m}'
@@ -79,7 +73,7 @@ TODO: Add long description of the pod here.
     ss.dependency 'MKGatewayUsbSeven/Expand'
     ss.dependency 'MKGatewayUsbSeven/CTMediator'
     ss.dependency 'MKGatewayUsbSeven/DeviceModel'
-    ss.dependency 'MKGatewayUsbSeven/LoginManager'
+    ss.dependency 'MKIotDMApp/LoginManager'
   end
   
 end
