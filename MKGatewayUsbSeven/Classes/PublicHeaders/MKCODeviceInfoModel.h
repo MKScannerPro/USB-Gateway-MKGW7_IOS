@@ -1,0 +1,1 @@
+../Functions/SettingPages/DeviceInfoPage/Model/MKCODeviceInfoModel.h

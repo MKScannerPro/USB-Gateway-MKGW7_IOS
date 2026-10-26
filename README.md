@@ -1,23 +1,29 @@
 # MKGatewayUsbSeven
 
-[![CI Status](https://img.shields.io/travis/lovexiaoxia/MKGatewayUsbSeven.svg?style=flat)](https://travis-ci.org/lovexiaoxia/MKGatewayUsbSeven)
-[![Version](https://img.shields.io/cocoapods/v/MKGatewayUsbSeven.svg?style=flat)](https://cocoapods.org/pods/MKGatewayUsbSeven)
-[![License](https://img.shields.io/cocoapods/l/MKGatewayUsbSeven.svg?style=flat)](https://cocoapods.org/pods/MKGatewayUsbSeven)
-[![Platform](https://img.shields.io/cocoapods/p/MKGatewayUsbSeven.svg?style=flat)](https://cocoapods.org/pods/MKGatewayUsbSeven)
-
 ## Example
 
-To run the example project, clone the repo, and run `pod install` from the Example directory first.
+To run the example project, clone the repo, and open `Example/MKGatewayUsbSeven.xcodeproj` in Xcode. The example app uses the local Swift Package reference.
 
 ## Requirements
 
+- iOS 18.0+
+- Xcode 16.0+
+
 ## Installation
 
-MKGatewayUsbSeven is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
+MKGatewayUsbSeven is available through [Swift Package Manager](https://swift.org/package-manager/).
 
-```ruby
-pod 'MKGatewayUsbSeven'
+### Swift Package Manager
+
+1. In Xcode, select **File > Add Packages...**
+2. Enter the repository URL: `https://github.com/lovexiaoxia/MKGatewayUsbSeven.git`
+3. Select your desired version rule (e.g. "Up to Next Major Version")
+4. Add the package to your target
+
+Or add the following dependency to your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/lovexiaoxia/MKGatewayUsbSeven.git", from: "1.0.0"),
 ```
 
 ## Author

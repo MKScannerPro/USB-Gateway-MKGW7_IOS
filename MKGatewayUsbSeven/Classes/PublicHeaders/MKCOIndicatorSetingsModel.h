@@ -1,0 +1,1 @@
+../Functions/SettingPages/NormalSettings/IndicatorSettingsPage/Model/MKCOIndicatorSetingsModel.h

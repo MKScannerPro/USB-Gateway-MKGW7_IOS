@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		0074FD352C3F85750034CA5D /* MKCOTestController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0074FD342C3F85750034CA5D /* MKCOTestController.m */; };
 		0098F0C83064BDE3007B6D5B /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0098F0C73064BDE3007B6D5B /* SceneDelegate.m */; };
-		1E30D4F0B8C95540DB09D5B3 /* Pods_MKGatewayUsbSeven_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AC331DA77BC9DAA126D25552 /* Pods_MKGatewayUsbSeven_Example.framework */; };
 		6003F58E195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
 		6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58F195388D20070C39A /* CoreGraphics.framework */; };
 		6003F592195388D20070C39A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F591195388D20070C39A /* UIKit.framework */; };
@@ -39,8 +38,6 @@
 		0074FD342C3F85750034CA5D /* MKCOTestController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MKCOTestController.m; sourceTree = "<group>"; };
 		0098F0C63064BDE3007B6D5B /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		0098F0C73064BDE3007B6D5B /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
-		280F41D37AEE0CBDCCE29A1D /* Pods-MKGatewayUsbSeven_Example.adhoc.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayUsbSeven_Example.adhoc.xcconfig"; path = "Target Support Files/Pods-MKGatewayUsbSeven_Example/Pods-MKGatewayUsbSeven_Example.adhoc.xcconfig"; sourceTree = "<group>"; };
-		589801292A07A1E1EF99B3E9 /* MKGatewayUsbSeven.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = MKGatewayUsbSeven.podspec; path = ../MKGatewayUsbSeven.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		6003F58A195388D20070C39A /* MKGatewayUsbSeven_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKGatewayUsbSeven_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6003F58D195388D20070C39A /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		6003F58F195388D20070C39A /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -57,10 +54,7 @@
 		6003F5BB195388D20070C39A /* Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests.m; sourceTree = "<group>"; };
 		606FC2411953D9B200FFA9A0 /* Tests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tests-Prefix.pch"; sourceTree = "<group>"; };
 		71719F9E1E33DC2100824A3D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		72FCA052D73606266CC4BC58 /* Pods-MKGatewayUsbSeven_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayUsbSeven_Example.debug.xcconfig"; path = "Target Support Files/Pods-MKGatewayUsbSeven_Example/Pods-MKGatewayUsbSeven_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		9EB10D15ADA7B411B585A3C7 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		AC331DA77BC9DAA126D25552 /* Pods_MKGatewayUsbSeven_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MKGatewayUsbSeven_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		B464F223B3B2C3D2E944E102 /* Pods-MKGatewayUsbSeven_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayUsbSeven_Example.release.xcconfig"; path = "Target Support Files/Pods-MKGatewayUsbSeven_Example/Pods-MKGatewayUsbSeven_Example.release.xcconfig"; sourceTree = "<group>"; };
 		F158C5FE9E8D7D6357AB11B2 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -72,7 +66,6 @@
 				6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */,
 				6003F592195388D20070C39A /* UIKit.framework in Frameworks */,
 				6003F58E195388D20070C39A /* Foundation.framework in Frameworks */,
-				1E30D4F0B8C95540DB09D5B3 /* Pods_MKGatewayUsbSeven_Example.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,25 +91,14 @@
 			path = Functions;
 			sourceTree = "<group>";
 		};
-		0B6C312986F90B1E9C98D800 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				72FCA052D73606266CC4BC58 /* Pods-MKGatewayUsbSeven_Example.debug.xcconfig */,
-				B464F223B3B2C3D2E944E102 /* Pods-MKGatewayUsbSeven_Example.release.xcconfig */,
-				280F41D37AEE0CBDCCE29A1D /* Pods-MKGatewayUsbSeven_Example.adhoc.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 		6003F581195388D10070C39A = {
 			isa = PBXGroup;
 			children = (
-				60FF7A9C1954A5C5007DD14C /* Podspec Metadata */,
+				60FF7A9C1954A5C5007DD14C /* Project Files */,
 				6003F593195388D20070C39A /* Example for MKGatewayUsbSeven */,
 				6003F5B5195388D20070C39A /* Tests */,
 				6003F58C195388D20070C39A /* Frameworks */,
 				6003F58B195388D20070C39A /* Products */,
-				0B6C312986F90B1E9C98D800 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -136,7 +118,6 @@
 				6003F58F195388D20070C39A /* CoreGraphics.framework */,
 				6003F591195388D20070C39A /* UIKit.framework */,
 				6003F5AF195388D20070C39A /* XCTest.framework */,
-				AC331DA77BC9DAA126D25552 /* Pods_MKGatewayUsbSeven_Example.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -185,14 +166,13 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		60FF7A9C1954A5C5007DD14C /* Podspec Metadata */ = {
+		60FF7A9C1954A5C5007DD14C /* Project Files */ = {
 			isa = PBXGroup;
 			children = (
-				589801292A07A1E1EF99B3E9 /* MKGatewayUsbSeven.podspec */,
 				9EB10D15ADA7B411B585A3C7 /* README.md */,
 				F158C5FE9E8D7D6357AB11B2 /* LICENSE */,
 			);
-			name = "Podspec Metadata";
+			name = "Project Files";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -202,17 +182,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6003F5BF195388D20070C39A /* Build configuration list for PBXNativeTarget "MKGatewayUsbSeven_Example" */;
 			buildPhases = (
-				EB4A6CFDC113B377C0BFC3B7 /* [CP] Check Pods Manifest.lock */,
 				6003F586195388D20070C39A /* Sources */,
 				6003F587195388D20070C39A /* Frameworks */,
 				6003F588195388D20070C39A /* Resources */,
-				4E7A325454334417D2261856 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = MKGatewayUsbSeven_Example;
+			packageProductDependencies = (
+			AA0000000000000000000002 /* MKGatewayUsbSeven */,
+		);
+		name = MKGatewayUsbSeven_Example;
 			productName = MKGatewayUsbSeven;
 			productReference = 6003F58A195388D20070C39A /* MKGatewayUsbSeven_Example.app */;
 			productType = "com.apple.product-type.application";
@@ -263,6 +244,9 @@
 				Base,
 			);
 			mainGroup = 6003F581195388D10070C39A;
+		packageReferences = (
+			AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */,
+		);
 			productRefGroup = 6003F58B195388D20070C39A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -295,62 +279,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		4E7A325454334417D2261856 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MKGatewayUsbSeven_Example/Pods-MKGatewayUsbSeven_Example-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/FMDB/FMDB_Privacy.bundle",
-				"${PODS_ROOT}/MJRefresh/MJRefresh/MJRefresh.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MJRefresh/MJRefresh.Privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKBaseModuleLibrary/MKBaseModuleLibrary.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKCustomUIModule/MKCustomUIModule.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKGatewayUsbSeven/MKGatewayUsbSeven.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKIotDMApp/MKIotDMApp.bundle",
-				"${PODS_ROOT}/MLInputDodger/Classes/MLInputDodger.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FMDB_Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKBaseModuleLibrary.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKCustomUIModule.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKGatewayUsbSeven.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKIotDMApp.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLInputDodger.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Toast.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MKGatewayUsbSeven_Example/Pods-MKGatewayUsbSeven_Example-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		EB4A6CFDC113B377C0BFC3B7 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MKGatewayUsbSeven_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -409,6 +337,20 @@
 		};
 /* End PBXVariantGroup section */
 
+/* Begin XCLocalSwiftPackageReference section */
+	AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */ = {
+		isa = XCLocalSwiftPackageReference;
+		relativePath = "../";
+	};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+	AA0000000000000000000002 /* MKGatewayUsbSeven */ = {
+		isa = XCSwiftPackageProductDependency;
+		productName = MKGatewayUsbSeven;
+	};
+/* End XCSwiftPackageProductDependency section */
+
 /* Begin XCBuildConfiguration section */
 		00BCD7032C48FFED00DE6E81 /* adhoc */ = {
 			isa = XCBuildConfiguration;
@@ -452,7 +394,6 @@
 		};
 		00BCD7042C48FFED00DE6E81 /* adhoc */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 280F41D37AEE0CBDCCE29A1D /* Pods-MKGatewayUsbSeven_Example.adhoc.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -461,7 +402,7 @@
 				INFOPLIST_FILE = "MKGatewayUsbSeven/MKGatewayUsbSeven-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -484,7 +425,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayUsbSeven_Example.app/MKGatewayUsbSeven_Example";
@@ -567,7 +508,6 @@
 		};
 		6003F5C0195388D20070C39A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 72FCA052D73606266CC4BC58 /* Pods-MKGatewayUsbSeven_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -576,7 +516,7 @@
 				INFOPLIST_FILE = "MKGatewayUsbSeven/MKGatewayUsbSeven-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -585,7 +525,6 @@
 		};
 		6003F5C1195388D20070C39A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B464F223B3B2C3D2E944E102 /* Pods-MKGatewayUsbSeven_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -594,7 +533,7 @@
 				INFOPLIST_FILE = "MKGatewayUsbSeven/MKGatewayUsbSeven-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -617,7 +556,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayUsbSeven_Example.app/MKGatewayUsbSeven_Example";
@@ -637,7 +576,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Tests/Tests-Prefix.pch";
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayusbseven";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayUsbSeven_Example.app/MKGatewayUsbSeven_Example";
