@@ -1,1 +1,0 @@
-../Functions/SyncDevicePage/Controller/MKCOSyncDeviceController.h

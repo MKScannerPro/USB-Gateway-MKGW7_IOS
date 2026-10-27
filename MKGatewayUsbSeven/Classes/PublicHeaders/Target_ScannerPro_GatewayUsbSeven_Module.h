@@ -1,1 +1,0 @@
-../Target/Target_ScannerPro_GatewayUsbSeven_Module.h

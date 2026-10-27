@@ -1,1 +1,0 @@
-../Functions/ManageBleModules/ManageBleDevicesPage/View/MKCOManageBleDevicesCell.h

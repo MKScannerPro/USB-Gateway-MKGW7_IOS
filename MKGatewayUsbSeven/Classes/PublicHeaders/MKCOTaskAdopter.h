@@ -1,1 +1,0 @@
-../SDK/BLE/MKCOTaskAdopter.h

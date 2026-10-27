@@ -1,1 +1,0 @@
-../SDK/BLE/MKCOPeripheral.h

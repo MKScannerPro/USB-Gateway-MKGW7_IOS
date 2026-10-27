@@ -1,1 +1,0 @@
-../Functions/AddDeviceModules/Pages/DeviceParamsListPage/Controller/MKCODeviceParamsListController.h
