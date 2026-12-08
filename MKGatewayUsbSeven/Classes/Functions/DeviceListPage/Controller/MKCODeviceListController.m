@@ -26,11 +26,11 @@
 #import "MKCODeviceModeManager.h"
 #import "MKCODeviceModel.h"
 
-#import "MKCOMQTTServerManager.h"
+#import "MKScannerMQTTServerManager.h"
 
 #import "MKCOMQTTDataManager.h"
 
-#import "MKCODeviceDatabaseManager.h"
+#import "MKScannerDeviceDatabaseManager.h"
 
 #import "CTMediator+MKCOAdd.h"
 
@@ -40,7 +40,10 @@
 #import "MKCODeviceListCell.h"
 #import "MKCOEasyShowView.h"
 
-#import "MKCOServerForAppController.h"
+#import "MKScannerServerForAppController.h"
+
+#import "MKCOServerForAppModel.h"
+
 #import "MKCOScanPageController.h"
 #import "MKCODeviceDataController.h"
 #import "MKCOSyncDeviceController.h"
@@ -81,7 +84,7 @@ MKCODeviceModelDelegate>
     [[MKCOMQTTDataManager shared] clearAllSubscriptions];
     [[MKCOMQTTDataManager shared] disconnect];
     [MKCOMQTTDataManager singleDealloc];
-    [MKCOMQTTServerManager singleDealloc];
+    [MKScannerMQTTServerManager singleDealloc];
 }
 
 - (void)viewDidLoad {
@@ -89,7 +92,7 @@ MKCODeviceModelDelegate>
     [self loadSubViews];
     if (self.connectServer) {
         //对于从壳工程进来的时候，需要走本地联网流程
-        [[MKCOMQTTServerManager shared] startWork];
+        [[MKScannerMQTTServerManager shared] startWork];
     }
     
     [self readDataFromDatabase];
@@ -100,7 +103,7 @@ MKCODeviceModelDelegate>
 #pragma mark - super method
 
 - (void)rightButtonMethod {
-    MKCOServerForAppController *vc = [[MKCOServerForAppController alloc] init];
+    MKScannerServerForAppController *vc = [[MKScannerServerForAppController alloc] initWithProtocol:[[MKCOServerForAppModel alloc] init]];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -343,7 +346,7 @@ MKCODeviceModelDelegate>
 
 /// 当前MQTT服务器连接状态发生改变
 - (void)serverManagerStateChanged {
-    if ([MKCOMQTTDataManager shared].state == MKCOMQTTSessionManagerStateConnecting) {
+    if ([MKCOMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateConnecting) {
         UIView *customNavBar = [self valueForKey:@"customNavBar"];
         if (customNavBar) {
             [self.loadingView showText:@"Connecting..."
@@ -352,12 +355,12 @@ MKCODeviceModelDelegate>
         }
         return;
     }
-    if ([MKCOMQTTDataManager shared].state == MKCOMQTTSessionManagerStateConnected) {
+    if ([MKCOMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateConnected) {
         [self.loadingView hidden];
         self.defaultTitle = @"MKScannerPro";
         return;
     }
-    if ([MKCOMQTTDataManager shared].state == MKCOMQTTSessionManagerStateError) {
+    if ([MKCOMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateError) {
         [self.loadingView hidden];
         self.defaultTitle = @"Connect Failed";
         return;
@@ -503,7 +506,8 @@ MKCODeviceModelDelegate>
 
 - (void)readDataFromDatabase {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKCODeviceDatabaseManager readLocalDeviceWithSucBlock:^(NSArray<MKCODeviceModel *> * _Nonnull deviceList) {
+    [MKScannerDeviceDatabaseManager readLocalDeviceWithConfig:[MKCODeviceModel dbConfig]
+                                                 sucBlock:^(NSArray<MKCODeviceModel *> * _Nonnull deviceList) {
         [[MKHudManager share] hide];
         [self loadTopics:deviceList];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -559,7 +563,9 @@ MKCODeviceModelDelegate>
 - (void)removeDeviceFromLocal:(NSInteger)index {
     MKCODeviceListModel *deviceModel = self.dataList[index];
     [[MKHudManager share] showHUDWithTitle:@"Delete..." inView:self.view isPenetration:NO];
-    [MKCODeviceDatabaseManager deleteDeviceWithMacAddress:deviceModel.macAddress sucBlock:^{
+    [MKScannerDeviceDatabaseManager deleteDeviceWithMacAddress:deviceModel.macAddress
+                                                    config:[MKCODeviceModel dbConfig]
+                                                  sucBlock:^{
         [[MKHudManager share] hide];
         [self.dataList removeObject:deviceModel];
         [[MKCOMQTTDataManager shared] unsubscriptions:@[[deviceModel currentPublishedTopic]]];

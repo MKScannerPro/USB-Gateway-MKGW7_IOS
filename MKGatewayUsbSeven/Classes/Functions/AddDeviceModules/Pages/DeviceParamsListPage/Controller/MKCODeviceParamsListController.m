@@ -32,12 +32,20 @@
 #import "MKCODeviceMQTTParamsModel.h"
 
 #import "MKCOBleWifiSettingsController.h"
-#import "MKCOServerForDeviceController.h"
-#import "MKCOBleNTPTimezoneController.h"
-#import "MKCOBleScannerFilterController.h"
+#import "MKScannerBleServerForDeviceController.h"
+
+#import "MKCOServerForDeviceModel.h"
+#import "MKScannerBleNTPTimezoneController.h"
+#import "MKCOBleNTPTimezoneModel.h"
+#import "MKCOBleScannerFilterModel.h"
+#import "MKScannerBleScannerFilterController.h"
 #import "MKCOBleDeviceInfoController.h"
-#import "MKCOConnectSuccessController.h"
-#import "MKCOBleAdvBeaconController.h"
+#import "MKCOConnectSuccessModel.h"
+
+#import "MKScannerConnectSuccessController.h"
+#import "MKScannerBleBeaconController.h"
+
+#import "MKCOBleAdvBeaconModel.h"
 
 static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settings are required,the other settings are optional.";
 
@@ -124,25 +132,42 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //MQTT settings
-        MKCOServerForDeviceController *vc = [[MKCOServerForDeviceController alloc] init];
+        MKCOServerForDeviceModel *model = [[MKCOServerForDeviceModel alloc] init];
+        MKScannerBleServerForDeviceController *vc = [[MKScannerBleServerForDeviceController alloc] initWithProtocol:model];
+        vc.updateCompleteBlock = ^(BOOL success) {
+            [MKCODeviceMQTTParamsModel shared].mqttConfig = success;
+            [MKCODeviceMQTTParamsModel shared].deviceModel.clientID = (success ? model.clientID : @"");
+            [MKCODeviceMQTTParamsModel shared].deviceModel.deviceName = (success ? model.deviceName : @"");
+            [MKCODeviceMQTTParamsModel shared].deviceModel.subscribedTopic = (success ? model.subscribeTopic : @"");
+            [MKCODeviceMQTTParamsModel shared].deviceModel.publishedTopic = (success ? model.publishTopic : @"");
+            [MKCODeviceMQTTParamsModel shared].deviceModel.macAddress = (success ? model.macAddress : @"");
+            [MKCODeviceMQTTParamsModel shared].deviceModel.lwtStatus = (success ? model.lwtStatus : NO);
+            [MKCODeviceMQTTParamsModel shared].deviceModel.lwtTopic = (success ? model.lwtTopic : @"");
+        };
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //NTP & Timezone
-        MKCOBleNTPTimezoneController *vc = [[MKCOBleNTPTimezoneController alloc] init];
+        MKCOBleNTPTimezoneModel *model = [[MKCOBleNTPTimezoneModel alloc] init];
+        MKScannerBleNTPTimezoneController *vc = [[MKScannerBleNTPTimezoneController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Scanner Filter
-        MKCOBleScannerFilterController *vc = [[MKCOBleScannerFilterController alloc] init];
+        MKCOBleScannerFilterModel *model = [[MKCOBleScannerFilterModel alloc] init];
+        model.title = @"Scanner Filter";
+        MKScannerBleScannerFilterController *vc = [[MKScannerBleScannerFilterController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Advertise iBeacon
-        MKCOBleAdvBeaconController *vc = [[MKCOBleAdvBeaconController alloc] init];
+        MKCOBleAdvBeaconModel *model = [[MKCOBleAdvBeaconModel alloc] init];
+        model.supportConnectable = NO;
+        model.supportRssi1m = YES;
+        MKScannerBleBeaconController *vc = [[MKScannerBleBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -288,8 +313,9 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     deviceModel.lwtStatus = [MKCODeviceMQTTParamsModel shared].deviceModel.lwtStatus;
     deviceModel.lwtTopic = [MKCODeviceMQTTParamsModel shared].deviceModel.lwtTopic;
         
-    MKCOConnectSuccessController *vc = [[MKCOConnectSuccessController alloc] init];
-    vc.deviceModel = deviceModel;
+    MKCOConnectSuccessModel *model = [[MKCOConnectSuccessModel alloc] init];
+    model.deviceModel = deviceModel;
+    MKScannerConnectSuccessController *vc = [[MKScannerConnectSuccessController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
