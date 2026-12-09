@@ -129,7 +129,7 @@
 
 - (BOOL)configFilterByOther:(NSArray <MKCOFilterRawAdvDataModel *>*)list relationship:(mk_co_filterByOther)relationship {
     __block BOOL success = NO;
-    [MKCOMQTTInterface co_configFilterByOtherDatas:self.isOn relationship:relationship rawDataList:list macAddress:[MKCODeviceModeManager shared].macAddress topic:[MKCODeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCOMQTTInterface co_configFilterByOtherDatas:self.isOn relationship:relationship rawDataList:(NSArray <mk_co_BLEFilterRawDataProtocol>*)list macAddress:[MKCODeviceModeManager shared].macAddress topic:[MKCODeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

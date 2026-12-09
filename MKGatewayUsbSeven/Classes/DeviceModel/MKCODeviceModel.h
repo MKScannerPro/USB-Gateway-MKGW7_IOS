@@ -32,6 +32,9 @@ extern NSString *const MKCODeviceModelOfflineNotification;
 
 @interface MKCODeviceModel : NSObject<MKCODeviceModeManagerDataProtocol>
 
+/// 本地名字
+@property (nonatomic, copy)NSString *localName;
+
 /// 设备类型
 @property (nonatomic, copy)NSString *deviceType;
 

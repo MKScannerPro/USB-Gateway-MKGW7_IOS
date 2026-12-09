@@ -26,7 +26,7 @@
 
 @property (nonatomic, assign)NSInteger advInterval;
 
-@property (nonatomic, assign)NSInteger rssi1m;
+@property (nonatomic, assign)NSInteger rssi;
 
 /*
  0：-24dbm
@@ -123,7 +123,7 @@
     dataModel.uuid = self.uuid;
     dataModel.advInterval = [self.advInterval integerValue];
     dataModel.txPower = self.txPower;
-    dataModel.rssi1m = self.rssi1m;
+    dataModel.rssi = self.rssi1m;
     
     [MKCOMQTTInterface co_configAdvertiseBeaconParams:dataModel macAddress:[MKCODeviceModeManager shared].macAddress topic:[MKCODeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
